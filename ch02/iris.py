@@ -10,6 +10,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 from perceptron import Perceptron
 from adaline import AdalineGD
+from adalineSDG import AdalineSGD
 from matplotlib.colors import ListedColormap
 
 
@@ -77,4 +78,27 @@ ax[1].plot(range(1, len(ada2.cost_) + 1), np.log10(ada2.cost_), marker= 'o')
 ax[1].set_xlabel('Epochs')
 ax[1].set_ylabel('Log(error cuadratico)')
 ax[1].set_title('Adaline con n = 0.00001')
+plt.show()
+
+
+ada3 = AdalineSGD(n_iter= 15, eta= 0.01, random_state=1)
+ada3.fit(X_std, y)
+
+
+plot_decision_regions(X_std, y, classifier=ada3)
+plt.title('Adaline - Stochastic Gradient Descent')
+plt.xlabel('sepal length [standardized]')
+plt.ylabel('petal length [standardized]')
+plt.legend(loc='upper left')
+
+plt.tight_layout()
+# plt.savefig('images/02_15_1.png', dpi=300)
+plt.show()
+
+plt.plot(range(1, len(ada3.cost_) + 1), ada3.cost_, marker='o')
+plt.xlabel('Epochs')
+plt.ylabel('Average Cost')
+
+plt.tight_layout()
+# plt.savefig('images/02_15_2.png', dpi=300)
 plt.show()
